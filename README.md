@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Rina Nihalani — Developer Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio website showcasing my full-stack web development projects, technical skills, education, and achievements.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/762f4ea3-f2e8-4898-9958-1a81f161beb0
+- **Frontend:** React, TypeScript, Vite
+- **Styling & Animation:** Tailwind CSS, Motion
+- **Deployment:** Vercel
 
-## Run Locally
+## Features
 
-**Prerequisites:**  Node.js
+- Responsive single-page layout with smooth section navigation (`Home`, `About`, `Skills`, `Projects`, `Achievements`, `Education`, `Contact`)
+- Interactive project showcases and custom UI components
+- Direct links to LinkedIn, GitHub, and LeetCode profiles
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- npm
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/nihalanirina-rgb/portfolio.git](https://github.com/nihalanirina-rgb/portfolio.git)
+   cd portfolio
