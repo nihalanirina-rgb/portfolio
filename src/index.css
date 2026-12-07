@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0B0B0F;
+  --color-surface: #12121A;
+  --color-surface-raised: #171722;
+  --color-ink: #F5F3F7;
+  --color-ink-muted: #9E9CAE;
+  --color-ink-subtle: #6E6C7D;
+  --color-lavender: #C4B5FD;
+  --color-violet: #A78BFA;
+  --color-violet-deep: #7C3AED;
+  --color-rose-tint: #F472B6;
+  --color-blue-tint: #60A5FA;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0F;
+    color: #F5F3F7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0B0B0F;
+    color: #F5F3F7;
+    overflow-x: clip;
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C4B5FD;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle film grain overlay for tactile dark-surface warmth */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Marquee animation (compositor-only transform) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient slow aurora drift (compositor-only transform) */
+@keyframes ambient-float-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0px) scale(1.06);
+  }
+}
+
+@keyframes ambient-float-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0px) scale(1.05);
+  }
+}
+
+.ambient-drift-a {
+  animation: ambient-float-a 16s ease-in-out infinite;
+}
+
+.ambient-drift-b {
+  animation: ambient-float-b 20s ease-in-out infinite;
+}
+
+/* Celebratory subtle conic rotation for MEDHA#2025 award card */
+@keyframes award-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-award-sweep {
+  animation: award-sweep 14s linear infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .ambient-drift-a,
+  .ambient-drift-b,
+  .animate-award-sweep {
+    animation: none;
+  }
+}
+
+/* Custom desktop scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #232230;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B3852;
+}
